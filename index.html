@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d35"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finanzplaner">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Finanzplaner Müllers</title>
+</head>
+<body>
+<header><div class="brand"><span class="mark">M</span><div><small>FINANZPLANER</small><strong>Müllers</strong></div></div><button id="themeBtn" aria-label="Darstellung wechseln">◐</button></header>
+<main>
+<section class="welcome"><div><p class="eyebrow" id="today"></p><h1>Guten Tag!</h1><p class="muted">Eure Finanzen auf einen Blick.</p></div><div class="avatar">M</div></section>
+<section class="balance"><div class="balance-head"><span>Offene Rechnungen</span><span class="pill">Gemeinsam</span></div><div class="amount" id="openTotal">0,00 €</div><div class="balance-foot"><span id="openCount">0 Rechnungen</span><span id="dueSoon">0 bald fällig</span></div></section>
+<section class="stats"><article><span class="stat-icon teal">↗</span><small>Diesen Monat bezahlt</small><strong id="paidTotal">0,00 €</strong></article><article><span class="stat-icon amber">◷</span><small>Nächste 7 Tage</small><strong id="dueTotal">0,00 €</strong></article></section>
+<div class="section-title"><h2>Offene Rechnungen</h2><button class="text-btn" id="allBtn">Alle anzeigen</button></div>
+<section id="invoiceList" class="invoice-list"></section>
+<button class="add-btn" id="addBtn"><span>＋</span> Rechnung hinzufügen</button>
+<section class="section-title recurring-title"><h2>Wiederkehrende Ausgaben</h2><span class="muted">Vorschau</span></section>
+<section class="recurring" id="recurringList"></section>
+</main>
+<nav><button class="active">⌂<small>Übersicht</small></button><button id="navInvoices">▤<small>Rechnungen</small></button><button id="navRecurring">↻<small>Wiederkehrend</small></button><button id="navSettings">⚙<small>Einstellungen</small></button></nav>
+<div class="modal hidden" id="modal"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2>Rechnung hinzufügen</h2><button id="closeModal">✕</button></div>
+<label>Bezeichnung<input id="name" placeholder="z. B. Stromrechnung"></label>
+<div class="two"><label>Betrag (€)<input id="amount" type="number" step="0.01" placeholder="128,50"></label><label>Fällig am<input id="due" type="date"></label></div>
+<label>Empfänger<input id="payee" placeholder="Unternehmen / Empfänger"></label>
+<label>IBAN<input id="iban" placeholder="DE..."></label>
+<label>Verwendungszweck<input id="reference" placeholder="Rechnungsnummer"></label>
+<label>Art<select id="kind"><option value="invoice">Rechnung</option><option value="direct_debit">Lastschrift (nur Übersicht)</option><option value="standing_order">Dauerauftrag (nur Übersicht)</option></select></label>
+<button class="primary" id="saveBtn">Rechnung speichern</button><p class="hint">Demo-Version: Daten werden nur auf diesem Gerät gespeichert. Noch keine Cloud-Synchronisierung.</p>
+</div></div>
+<div class="toast hidden" id="toast"></div>
+<script type="module" src="app.js"></script>
+</body></html>
