@@ -16,6 +16,10 @@
 <section class="stats"><article><span class="stat-icon teal">↗</span><small>Diesen Monat bezahlt</small><strong id="paidTotal">0,00 €</strong></article><article><span class="stat-icon amber">◷</span><small>Nächste 7 Tage</small><strong id="dueTotal">0,00 €</strong></article></section>
 <div class="section-title"><h2>Offene Rechnungen</h2><button class="text-btn" id="allBtn">Alle anzeigen</button></div>
 <section id="invoiceList" class="invoice-list"></section>
+<section id="recentPaidSection" class="recent-paid-section hidden">
+<div class="section-title"><h2>Zuletzt bezahlt</h2><button class="text-btn" id="recentPaidAllBtn">Alle anzeigen</button></div>
+<section id="recentPaidList" class="invoice-list"></section>
+</section>
 <button class="add-btn" id="addBtn"><span>＋</span> Rechnung hinzufügen</button>
 <section class="section-title recurring-title"><h2>Wiederkehrende Ausgaben</h2><span class="muted">Vorschau</span></section>
 <section class="recurring" id="recurringList"></section>
@@ -30,6 +34,11 @@
 <label>Art<select id="kind"><option value="invoice">Rechnung</option><option value="direct_debit">Lastschrift (nur Übersicht)</option><option value="standing_order">Dauerauftrag (nur Übersicht)</option></select></label>
 <button class="primary" id="saveBtn">Rechnung speichern</button><p class="hint">Demo-Version: Daten werden nur auf diesem Gerät gespeichert. Noch keine Cloud-Synchronisierung.</p>
 </div></div>
+<div class="modal hidden" id="invoicesModal"><div class="sheet invoices-sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><p class="eyebrow">HAUSHALTSÜBERSICHT</p><h2>Alle Rechnungen</h2></div><button id="closeInvoices" aria-label="Schließen">✕</button></div>
+<div class="invoice-overview"><div><small>Insgesamt offen</small><strong id="modalOpenTotal">0,00 €</strong></div><div><small>Bereits bezahlt</small><strong id="modalPaidTotal">0,00 €</strong></div></div>
+<section class="invoice-group"><div class="group-heading"><h3>Offen</h3><span id="modalOpenCount">0 Rechnungen</span></div><div id="modalOpenList" class="invoice-list"></div></section>
+<section class="invoice-group"><div class="group-heading"><h3>Bezahlt</h3><span id="modalPaidCount">0 Rechnungen</span></div><div id="modalPaidList" class="invoice-list"></div></section>
+<p class="hint">Alle Beträge sind lokale Demodaten auf diesem Gerät.</p></div></div>
 <div class="modal hidden" id="detailModal"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2 id="detailTitle">Rechnungsdetails</h2><button id="closeDetail" aria-label="Schließen">✕</button></div>
 <div class="detail-summary"><span class="detail-status" id="detailStatus">Offen</span><strong id="detailAmount">0,00 €</strong><small id="detailDue">Fällig am —</small></div>
 <div class="detail-grid"><div><small>Empfänger</small><strong id="detailPayee">—</strong></div><div><small>IBAN</small><strong id="detailIban">—</strong></div><div><small>Verwendungszweck</small><strong id="detailReference">—</strong></div><div><small>Zahlungsart</small><strong id="detailKind">—</strong></div></div>

@@ -33,3 +33,7 @@ Die Demo-IBAN ist ausdrücklich ungültig. Keine Demo-Zahlungsdaten für echte �
 - Für Rechnungsdateien einen privaten Storage-Bucket und kurzlebige signierte URLs nutzen.
 - Keine Service-Role-Keys in das Frontend einbauen.
 - Backups, Datenexport, Löschkonzept und Datenschutzinformationen ergänzen.
+
+
+## Update v4 – Zuletzt bezahlt
+Das Dashboard zeigt jetzt bis zu zwei zuletzt bezahlte Rechnungen in einem eigenen Abschnitt. Die Einträge bleiben in der Gesamtliste „Alle anzeigen“ unter „Bezahlt“ erhalten und können von der Dashboard-Kachel aus erneut geöffnet werden. Die lokalen Daten werden weiterhin im Browser gespeichert.
