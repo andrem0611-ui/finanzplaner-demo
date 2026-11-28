@@ -7,24 +7,32 @@ let invoices=JSON.parse(localStorage.getItem('mueller-invoices')||'null')||[
 {id:3,name:'Hausratversicherung',amount:86.40,due:addDays(-2),payee:'Versicherung',iban:'',reference:'VS-2026',kind:'invoice',paid:true}
 ];
 let recurring=[{name:'Miete',amount:1320,cycle:'Monatlich'},{name:'Kfz-Versicherung',amount:620,cycle:'Jährlich'},{name:'Internet',amount:49.99,cycle:'Monatlich'}];
+let selectedInvoiceId=null;
 function addDays(n){let d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
-function date(s){return new Date(s+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short'})}
+function date(s){return s?new Date(s+'T12:00:00').toLocaleDateString('de-DE',{day:'2-digit',month:'short'}):'—'}
 function save(){localStorage.setItem('mueller-invoices',JSON.stringify(invoices));render()}
 function render(){
  const open=invoices.filter(x=>!x.paid),paid=invoices.filter(x=>x.paid),soon=open.filter(x=>(new Date(x.due)-new Date())/86400000<=7);
  $('openTotal').textContent=euro(open.reduce((a,x)=>a+x.amount,0));$('openCount').textContent=`${open.length} offene Rechnungen`;$('dueSoon').textContent=`${soon.length} bald fällig`;
  $('paidTotal').textContent=euro(paid.reduce((a,x)=>a+x.amount,0));$('dueTotal').textContent=euro(soon.reduce((a,x)=>a+x.amount,0));
- $('invoiceList').innerHTML=open.slice().sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4).map(x=>`<article class="invoice" data-id="${x.id}"><div class="invoice-icon">▤</div><div class="invoice-info"><strong>${esc(x.name)}</strong><small>Fällig am ${date(x.due)}</small></div><div class="invoice-amount">${euro(x.amount)}<small>${esc(x.payee||'')}</small></div></article>`).join('')||'<p class="muted">Keine offenen Rechnungen. Sehr gut!</p>';
- $('recurringList').innerHTML=recurring.map(x=>`<article class="invoice"><div class="invoice-icon">↻</div><div class="invoice-info"><strong>${x.name}</strong><small>${x.cycle}</small></div><div class="invoice-amount">${euro(x.amount)}</div></article>`).join('');
+ $('invoiceList').innerHTML=open.slice().sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4).map(x=>invoiceCard(x)).join('')||'<p class="muted">Keine offenen Rechnungen. Sehr gut!</p>';
+ $('recurringList').innerHTML=recurring.map(x=>`<article class="invoice"><div class="invoice-icon">↻</div><div class="invoice-info"><strong>${esc(x.name)}</strong><small>${esc(x.cycle)}</small></div><div class="invoice-amount">${euro(x.amount)}</div></article>`).join('');
 }
+function invoiceCard(x){return `<article class="invoice" data-id="${x.id}" role="button" tabindex="0"><div class="invoice-icon">${x.paid?'✓':'▤'}</div><div class="invoice-info"><strong>${esc(x.name)}</strong><small>${x.paid?'Bezahlt am '+date(x.paidDate):'Fällig am '+date(x.due)}</small></div><div class="invoice-amount">${euro(x.amount)}<small>${esc(x.payee||'')}</small></div></article>`}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2600)}
+function openDetails(id){const x=invoices.find(v=>String(v.id)===String(id));if(!x)return;selectedInvoiceId=x.id;$('detailTitle').textContent=x.name;$('detailAmount').textContent=euro(x.amount);$('detailDue').textContent=x.paid?'Bezahlt am '+date(x.paidDate):'Fällig am '+date(x.due);$('detailPayee').textContent=x.payee||'—';$('detailIban').textContent=x.iban||'—';$('detailReference').textContent=x.reference||'—';$('detailKind').textContent=kindLabel(x.paymentMethod||x.kind);$('detailStatus').textContent=x.paid?'Bezahlt':'Noch offen';$('detailStatus').classList.toggle('is-paid',x.paid);$('paidBtn').textContent=x.paid?'Wieder als offen markieren':'Als bezahlt markieren';$('paidDateLabel').classList.toggle('hidden',x.paid);$('paymentMethodLabel').classList.toggle('hidden',x.paid);$('paidDate').value=x.paidDate||new Date().toISOString().slice(0,10);$('paymentMethod').value=x.paymentMethod||'transfer';$('detailModal').classList.remove('hidden')}
+function kindLabel(k){return ({invoice:'Rechnung',direct_debit:'Lastschrift',standing_order:'Dauerauftrag',transfer:'Überweisung'})[k]||'Rechnung'}
 $('themeBtn').onclick=()=>document.body.classList.toggle('dark');
 $('addBtn').onclick=()=>{$('modal').classList.remove('hidden');$('due').value=addDays(14)};
 $('closeModal').onclick=()=>$('modal').classList.add('hidden');
 $('saveBtn').onclick=()=>{const name=$('name').value.trim(),amount=Number($('amount').value),due=$('due').value;if(!name||!amount||!due){toast('Bitte Bezeichnung, Betrag und Fälligkeit eintragen.');return}invoices.push({id:Date.now(),name,amount,due,payee:$('payee').value,iban:$('iban').value,reference:$('reference').value,kind:$('kind').value,paid:false});save();$('modal').classList.add('hidden');['name','amount','payee','iban','reference'].forEach(id=>$(id).value='');toast('Rechnung lokal gespeichert.')};
-$('invoiceList').onclick=e=>{let card=e.target.closest('.invoice');if(!card)return;let x=invoices.find(v=>v.id==card.dataset.id);if(!x)return;let msg=`${x.name}\nBetrag: ${euro(x.amount)}\nEmpfänger: ${x.payee||'—'}\nIBAN: ${x.iban||'—'}\nVerwendungszweck: ${x.reference||'—'}\nFällig: ${date(x.due)}`;if(confirm(msg+'\n\nZahlungsdaten kopieren?'))navigator.clipboard?.writeText(msg).then(()=>toast('Zahlungsdaten kopiert.')).catch(()=>toast('Kopieren nicht verfügbar.'))};
-$('allBtn').onclick=()=>{let list=invoices.map(x=>`${x.paid?'✓':'○'} ${x.name} – ${euro(x.amount)} – ${date(x.due)}`).join('\n');alert(list||'Keine Rechnungen')};
+$('invoiceList').onclick=e=>{let card=e.target.closest('.invoice');if(card)openDetails(card.dataset.id)};
+$('invoiceList').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){let card=e.target.closest('.invoice');if(card){e.preventDefault();openDetails(card.dataset.id)}}};
+$('closeDetail').onclick=()=>$('detailModal').classList.add('hidden');
+$('paidBtn').onclick=()=>{const x=invoices.find(v=>v.id===selectedInvoiceId);if(!x)return;if(x.paid){x.paid=false;delete x.paidDate;delete x.paymentMethod;toast('Rechnung wieder als offen markiert.')}else{x.paid=true;x.paidDate=$('paidDate').value||new Date().toISOString().slice(0,10);x.paymentMethod=$('paymentMethod').value;toast('Rechnung als bezahlt gespeichert.')}save();$('detailModal').classList.add('hidden')};
+$('copyDetailBtn').onclick=()=>{const x=invoices.find(v=>v.id===selectedInvoiceId);if(!x)return;const msg=`${x.name}\nBetrag: ${euro(x.amount)}\nEmpfänger: ${x.payee||'—'}\nIBAN: ${x.iban||'—'}\nVerwendungszweck: ${x.reference||'—'}`;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Zahlungsdaten kopiert.')).catch(()=>toast('Kopieren nicht verfügbar.'));else toast('Kopieren wird von diesem Browser nicht unterstützt.')};
+$('allBtn').onclick=()=>{let list=invoices.map(x=>`${x.paid?'✓':'○'} ${x.name} – ${euro(x.amount)} – ${x.paid?'bezahlt am '+date(x.paidDate):'fällig '+date(x.due)}`).join('\n');alert(list||'Keine Rechnungen')};
 $('navInvoices').onclick=$('allBtn').onclick;$('navRecurring').onclick=()=>toast('Wiederkehrende Ausgaben: Demo-Ansicht');$('navSettings').onclick=()=>toast('Konten, Sicherheit und Synchronisierung folgen in der Cloud-Version.');
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();

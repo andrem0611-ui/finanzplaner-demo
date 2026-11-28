@@ -30,6 +30,13 @@
 <label>Art<select id="kind"><option value="invoice">Rechnung</option><option value="direct_debit">Lastschrift (nur Übersicht)</option><option value="standing_order">Dauerauftrag (nur Übersicht)</option></select></label>
 <button class="primary" id="saveBtn">Rechnung speichern</button><p class="hint">Demo-Version: Daten werden nur auf diesem Gerät gespeichert. Noch keine Cloud-Synchronisierung.</p>
 </div></div>
+<div class="modal hidden" id="detailModal"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2 id="detailTitle">Rechnungsdetails</h2><button id="closeDetail" aria-label="Schließen">✕</button></div>
+<div class="detail-summary"><span class="detail-status" id="detailStatus">Offen</span><strong id="detailAmount">0,00 €</strong><small id="detailDue">Fällig am —</small></div>
+<div class="detail-grid"><div><small>Empfänger</small><strong id="detailPayee">—</strong></div><div><small>IBAN</small><strong id="detailIban">—</strong></div><div><small>Verwendungszweck</small><strong id="detailReference">—</strong></div><div><small>Zahlungsart</small><strong id="detailKind">—</strong></div></div>
+<label id="paidDateLabel" class="hidden">Zahlungsdatum<input id="paidDate" type="date"></label>
+<label id="paymentMethodLabel" class="hidden">Tatsächliche Zahlungsart<select id="paymentMethod"><option value="transfer">Überweisung</option><option value="direct_debit">Lastschrift</option><option value="standing_order">Dauerauftrag</option></select></label>
+<button class="primary" id="paidBtn">Als bezahlt markieren</button><button class="secondary-action" id="copyDetailBtn">Zahlungsdaten kopieren</button><p class="hint">Demo-Version: Änderungen werden nur auf diesem Gerät gespeichert.</p>
+</div></div>
 <div class="toast hidden" id="toast"></div>
 <script type="module" src="app.js"></script>
 </body></html>
