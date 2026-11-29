@@ -21,6 +21,12 @@
       <label>Passwort<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Passwort"></label>
       <button class="primary" id="loginBtn" type="submit">Anmelden</button>
     </form>
+    <button class="auth-link" id="forgotPasswordBtn" type="button">Passwort erstmalig festlegen / vergessen?</button>
+    <form id="newPasswordForm" class="hidden">
+      <label>Neues Passwort<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Mindestens 8 Zeichen"></label>
+      <label>Passwort wiederholen<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Passwort wiederholen"></label>
+      <button class="primary" id="savePasswordBtn" type="submit">Passwort speichern</button>
+    </form>
     <p id="authMessage" class="auth-message" aria-live="polite"></p>
   </div>
 </section>
