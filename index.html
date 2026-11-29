@@ -24,7 +24,8 @@
 <section class="section-title recurring-title"><h2>Wiederkehrende Ausgaben</h2><span class="muted">Vorschau</span></section>
 <section class="recurring" id="recurringList"></section>
 </main>
-<nav><button class="active">⌂<small>Übersicht</small></button><button id="navInvoices">▤<small>Rechnungen</small></button><button id="navRecurring">↻<small>Wiederkehrend</small></button><button id="navSettings">⚙<small>Einstellungen</small></button></nav>
+<section id="subpage" class="subpage hidden" aria-live="polite"><div class="subpage-head"><button id="backHome" class="back-btn">‹ Übersicht</button><h1 id="subpageTitle">Rechnungen</h1></div><div id="subpageContent"></div></section>
+<nav><button id="navHome" class="active">⌂<small>Übersicht</small></button><button id="navInvoices">▤<small>Rechnungen</small></button><button id="navRecurring">↻<small>Wiederkehrend</small></button><button id="navSettings">⚙<small>Einstellungen</small></button></nav>
 <div class="modal hidden" id="modal"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2>Rechnung hinzufügen</h2><button id="closeModal">✕</button></div>
 <label>Bezeichnung<input id="name" placeholder="z. B. Stromrechnung"></label>
 <div class="two"><label>Betrag (€)<input id="amount" type="number" step="0.01" placeholder="128,50"></label><label>Fällig am<input id="due" type="date"></label></div>

@@ -44,10 +44,32 @@ $('recentPaidList').onclick=e=>{const card=e.target.closest('.invoice');if(card)
 $('closeDetail').onclick=()=>$('detailModal').classList.add('hidden');
 $('paidBtn').onclick=()=>{const x=invoices.find(v=>v.id===selectedInvoiceId);if(!x)return;if(x.paid){x.paid=false;delete x.paidDate;delete x.paymentMethod;toast('Rechnung wieder als offen markiert.')}else{x.paid=true;x.paidDate=$('paidDate').value||new Date().toISOString().slice(0,10);x.paymentMethod=$('paymentMethod').value;toast('Rechnung als bezahlt gespeichert.')}save();$('detailModal').classList.add('hidden')};
 $('copyDetailBtn').onclick=()=>{const x=invoices.find(v=>v.id===selectedInvoiceId);if(!x)return;const msg=`${x.name}\nBetrag: ${euro(x.amount)}\nEmpfänger: ${x.payee||'—'}\nIBAN: ${x.iban||'—'}\nVerwendungszweck: ${x.reference||'—'}`;if(navigator.clipboard?.writeText)navigator.clipboard.writeText(msg).then(()=>toast('Zahlungsdaten kopiert.')).catch(()=>toast('Kopieren nicht verfügbar.'));else toast('Kopieren wird von diesem Browser nicht unterstützt.')};
-$('allBtn').onclick=()=>{$('invoicesModal').classList.remove('hidden')};
+$('allBtn').onclick=()=>showPage('invoices');
+$('recentPaidAllBtn').onclick=()=>showPage('invoices');
 $('closeInvoices').onclick=()=>$('invoicesModal').classList.add('hidden');
 $('modalOpenList').onclick=e=>{const card=e.target.closest('.invoice');if(card)openDetails(card.dataset.id)};
 $('modalPaidList').onclick=e=>{const card=e.target.closest('.invoice');if(card)openDetails(card.dataset.id)};
-$('navInvoices').onclick=$('allBtn').onclick;$('navRecurring').onclick=()=>toast('Wiederkehrende Ausgaben: Demo-Ansicht');$('navSettings').onclick=()=>toast('Konten, Sicherheit und Synchronisierung folgen in der Cloud-Version.');
+function setActiveNav(id){['navHome','navInvoices','navRecurring','navSettings'].forEach(k=>$(k).classList.toggle('active',k===id))}
+function showPage(page){
+ const titles={invoices:'Rechnungen',recurring:'Wiederkehrende Ausgaben',settings:'Einstellungen'};
+ $('subpageTitle').textContent=titles[page]||'Rechnungen';
+ $('subpageContent').innerHTML='';
+ if(page==='invoices'){
+   const open=invoices.filter(x=>!x.paid).sort((a,b)=>a.due.localeCompare(b.due));
+   const paid=invoices.filter(x=>x.paid).sort((a,b)=>(b.paidDate||'').localeCompare(a.paidDate||''));
+   $('subpageContent').innerHTML=`<div class="invoice-overview"><div><small>Insgesamt offen</small><strong>${euro(open.reduce((a,x)=>a+x.amount,0))}</strong></div><div><small>Bereits bezahlt</small><strong>${euro(paid.reduce((a,x)=>a+x.amount,0))}</strong></div></div><section class="invoice-group"><div class="group-heading"><h3>Offen</h3><span>${open.length} ${open.length===1?'Rechnung':'Rechnungen'}</span></div><div id="pageOpenList" class="invoice-list">${open.map(invoiceCard).join('')||'<p class="empty-state">Keine offenen Rechnungen</p>'}</div></section><section class="invoice-group"><div class="group-heading"><h3>Bezahlt</h3><span>${paid.length} ${paid.length===1?'Rechnung':'Rechnungen'}</span></div><div id="pagePaidList" class="invoice-list">${paid.map(invoiceCard).join('')||'<p class="empty-state">Noch keine bezahlten Rechnungen</p>'}</div></section><button class="add-btn" id="pageAddInvoice">＋ Rechnung hinzufügen</button>`;
+   $('pageAddInvoice').onclick=()=>{$('modal').classList.remove('hidden');$('due').value=addDays(14)};
+ } else if(page==='recurring'){
+   $('subpageContent').innerHTML=`<div class="group-heading"><h3>Regelmäßige Kosten</h3><span>${recurring.length} Positionen</span></div><div class="recurring">${recurring.map(x=>`<article class="invoice"><div class="invoice-icon">↻</div><div class="invoice-info"><strong>${esc(x.name)}</strong><small>${esc(x.cycle)}</small></div><div class="invoice-amount">${euro(x.amount)}</div></article>`).join('')}</div><p class="hint">Die Verwaltung und automatische Erzeugung von Fälligkeiten wird in einem späteren Schritt ergänzt.</p>`;
+ } else {
+   $('subpageContent').innerHTML=`<section class="settings-card"><h3>Haushalt</h3><p>Gemeinsamer Finanzplaner für zwei persönliche Benutzerkonten.</p></section><section class="settings-card"><h3>Synchronisierung</h3><p>Cloud-Synchronisierung ist noch nicht eingerichtet. Aktuell liegen Rechnungen lokal auf diesem iPhone.</p><span class="settings-status">Noch nicht verbunden</span></section><section class="settings-card"><h3>Sicherheit</h3><p>Face ID, Passkeys und Rollenverwaltung folgen mit der Cloud-Anbindung.</p></section><section class="settings-card"><h3>Darstellung</h3><button class="secondary-action" id="pageThemeBtn">Hell-/Dunkelmodus wechseln</button></section>`;
+   $('pageThemeBtn').onclick=()=>$('themeBtn').click();
+ }
+ $('subpage').classList.remove('hidden');document.querySelector('main').classList.add('page-hidden');setActiveNav(page==='invoices'?'navInvoices':page==='recurring'?'navRecurring':'navSettings');
+}
+function showHome(){$('subpage').classList.add('hidden');document.querySelector('main').classList.remove('page-hidden');setActiveNav('navHome')}
+$('navHome').onclick=showHome;$('backHome').onclick=showHome;$('navInvoices').onclick=()=>showPage('invoices');$('navRecurring').onclick=()=>showPage('recurring');$('navSettings').onclick=()=>showPage('settings');
+$('subpageContent').onclick=e=>{const card=e.target.closest('.invoice');if(card&&card.dataset.id)openDetails(card.dataset.id)};
+
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
