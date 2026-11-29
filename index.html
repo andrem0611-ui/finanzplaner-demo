@@ -8,7 +8,23 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <title>Finanzplaner Müllers</title>
 </head>
-<body>
+<body class="auth-required">
+
+<section id="authScreen" class="auth-screen">
+  <div class="auth-card">
+    <div class="auth-mark">M</div>
+    <p class="eyebrow">FINANZPLANER</p>
+    <h1>Willkommen zurück</h1>
+    <p class="auth-intro">Meldet euch mit eurem persönlichen Konto an, um eure gemeinsamen Haushaltsdaten zu sehen.</p>
+    <form id="loginForm">
+      <label>E-Mail-Adresse<input id="loginEmail" type="email" autocomplete="username" required placeholder="name@beispiel.de"></label>
+      <label>Passwort<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Passwort"></label>
+      <button class="primary" id="loginBtn" type="submit">Anmelden</button>
+    </form>
+    <p id="authMessage" class="auth-message" aria-live="polite"></p>
+  </div>
+</section>
+
 <header><div class="brand"><span class="mark">M</span><div><small>FINANZPLANER</small><strong>Müllers</strong></div></div><button id="themeBtn" aria-label="Darstellung wechseln">◐</button></header>
 <main>
 <section class="welcome"><div><p class="eyebrow" id="today"></p><h1>Guten Tag!</h1><p class="muted">Eure Finanzen auf einen Blick.</p></div><div class="avatar">M</div></section>
@@ -33,19 +49,19 @@
 <label>IBAN<input id="iban" placeholder="DE..."></label>
 <label>Verwendungszweck<input id="reference" placeholder="Rechnungsnummer"></label>
 <label>Art<select id="kind"><option value="invoice">Rechnung</option><option value="direct_debit">Lastschrift (nur Übersicht)</option><option value="standing_order">Dauerauftrag (nur Übersicht)</option></select></label>
-<button class="primary" id="saveBtn">Rechnung speichern</button><p class="hint">Demo-Version: Daten werden nur auf diesem Gerät gespeichert. Noch keine Cloud-Synchronisierung.</p>
+<button class="primary" id="saveBtn">Rechnung speichern</button><p class="hint">Die Rechnung wird für euren gemeinsamen Haushalt gespeichert.</p>
 </div></div>
 <div class="modal hidden" id="invoicesModal"><div class="sheet invoices-sheet"><div class="sheet-handle"></div><div class="sheet-head"><div><p class="eyebrow">HAUSHALTSÜBERSICHT</p><h2>Alle Rechnungen</h2></div><button id="closeInvoices" aria-label="Schließen">✕</button></div>
 <div class="invoice-overview"><div><small>Insgesamt offen</small><strong id="modalOpenTotal">0,00 €</strong></div><div><small>Bereits bezahlt</small><strong id="modalPaidTotal">0,00 €</strong></div></div>
 <section class="invoice-group"><div class="group-heading"><h3>Offen</h3><span id="modalOpenCount">0 Rechnungen</span></div><div id="modalOpenList" class="invoice-list"></div></section>
 <section class="invoice-group"><div class="group-heading"><h3>Bezahlt</h3><span id="modalPaidCount">0 Rechnungen</span></div><div id="modalPaidList" class="invoice-list"></div></section>
-<p class="hint">Alle Beträge sind lokale Demodaten auf diesem Gerät.</p></div></div>
+<p class="hint"></p></div></div>
 <div class="modal hidden" id="detailModal"><div class="sheet"><div class="sheet-handle"></div><div class="sheet-head"><h2 id="detailTitle">Rechnungsdetails</h2><button id="closeDetail" aria-label="Schließen">✕</button></div>
 <div class="detail-summary"><span class="detail-status" id="detailStatus">Offen</span><strong id="detailAmount">0,00 €</strong><small id="detailDue">Fällig am —</small></div>
 <div class="detail-grid"><div><small>Empfänger</small><strong id="detailPayee">—</strong></div><div><small>IBAN</small><strong id="detailIban">—</strong></div><div><small>Verwendungszweck</small><strong id="detailReference">—</strong></div><div><small>Zahlungsart</small><strong id="detailKind">—</strong></div></div>
 <label id="paidDateLabel" class="hidden">Zahlungsdatum<input id="paidDate" type="date"></label>
 <label id="paymentMethodLabel" class="hidden">Tatsächliche Zahlungsart<select id="paymentMethod"><option value="transfer">Überweisung</option><option value="direct_debit">Lastschrift</option><option value="standing_order">Dauerauftrag</option></select></label>
-<button class="primary" id="paidBtn">Als bezahlt markieren</button><button class="secondary-action" id="copyDetailBtn">Zahlungsdaten kopieren</button><p class="hint">Demo-Version: Änderungen werden nur auf diesem Gerät gespeichert.</p>
+<button class="primary" id="paidBtn">Als bezahlt markieren</button><button class="secondary-action" id="copyDetailBtn">Zahlungsdaten kopieren</button><p class="hint">Änderungen werden mit eurem gemeinsamen Haushalt synchronisiert.</p>
 </div></div>
 <div class="toast hidden" id="toast"></div>
 <script type="module" src="app.js"></script>
