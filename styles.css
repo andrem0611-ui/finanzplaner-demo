@@ -24,3 +24,5 @@ body.authenticated>#authScreen{display:none}
 .settings-status.connected{background:#dff7ef;color:#087d69}
 
 .auth-link{display:block;width:100%;margin-top:14px;padding:10px;border:0;background:transparent;color:var(--teal);font:inherit;font-size:14px;font-weight:650;text-align:center;cursor:pointer}
+
+.header-actions{display:flex;align-items:center;gap:8px}.header-actions button{border:0;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px;font-size:20px;min-width:42px;min-height:42px}
